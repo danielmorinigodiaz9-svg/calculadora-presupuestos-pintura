@@ -1,35 +1,115 @@
  #Calculadora de presupuesto pinturas Daniel#
 nombre_del_cliente = input("ingrese su nombre: ")
-ancho_de_pared = float(input("ingrese el ancho de la pared: "))
-while ancho_de_pared <= 0:
-    ancho_de_pared = float(input("el ancho de la pared debe ser mayor a 0, vuelva a intentarlo: "))
-alto_de_pared = float(input("ingrese el alto de la pared: "))
-while alto_de_pared <= 0:
-    alto_de_pared = float(input("el alto de la pared debe ser mayor a 0, vuelva a intentarlo: "))
-precio_m2 = float(input("ingrese el precio por m2: "))
-while precio_m2 <= 0:
-    precio_m2 = float(input("el precio por m2 debe ser mayor a 0, vuelva a intentarlo: ")) 
-numero_manos = int(input("ingrese cantidad de manos a aplicar: "))
-while numero_manos <= 0:
-    numero_manos = int(input("el numero de manos debe ser mayor a 0, vuelva a intentarlo: "))
-rendimiento_pintura = float(input("Ingrese el rendimiento de la pintura (m²/L por mano): "))
-while rendimiento_pintura <= 0:
-    rendimiento_pintura = float(input("el rendimiento de la pintura debe ser mayor a 0, vuelva a intentarlo: "))
-precio_litro = float(input("ingrese el precio por litro de la pintura: "))
-while precio_litro < 0:
-    precio_litro = float(input("el precio por litro de pintura no puede ser negativo, vuelva a intentarlo: "))
-porcentaje_desperdicio = float(input("ingrese el porcentaje de desperdicio: "))
-while porcentaje_desperdicio <= 0:
-    porcentaje_desperdicio = float(input("el porcentaje de desperdicio debe ser mayor a 0, vuelva a intentarlo: "))
-horas_trabajo = float(input("Ingrese horas necesarias para ajecutar el trabajo: "))
-while horas_trabajo <= 0:
-    horas_trabajo = float(input("las horas necesarias para ejecutar el trabajo debe ser mayor a 0, vuelva a intentarlo: "))
-coste_horas = float(input("ingrese coste de cada hora de trabajo: "))
-while coste_horas < 0:
-    coste_horas = float(input("el coste de cada hora de trabajo no puede ser negativo, vuelva a intentarlo:"))
-porcentaje_iva = float(input("ingrese porcentaja de IVA aplicable: "))
-while porcentaje_iva < 0:
-    porcentaje_iva = float(input("el porcentaje de IVA aplicable no puede ser negativo, vuelva a intentarlo: "))
+while True:
+    try:
+        ancho_de_pared = float(input("ingrese el ancho de la pared: "))
+        if ancho_de_pared > 0:
+            break
+
+        print("el ancho de la pared debe ser mayor a 0, vuelva a intentarlo: ")
+
+    except ValueError:
+          print("debes introducir un numero valido") 
+
+while True:
+    try:
+        alto_de_pared = float(input("ingrese el alto de la pared: "))
+        if alto_de_pared > 0:
+            break
+
+        print("el alto de la pared debe ser mayor a 0, vuelva a intentarlo: ")
+
+    except ValueError:
+        print("debes introducir un numero valido")    
+
+while True:
+    try:    
+        precio_m2 = float(input("ingrese el precio por m2: "))
+        if precio_m2 > 0:
+            break
+
+        print("el precio por m2 debe ser mayor a 0, vuelva a intentarlo: ")
+
+    except ValueError:
+        print("debes introducir un numero valido")    
+
+while True:
+    try:        
+        numero_manos = int(input("ingrese cantidad de manos a aplicar: "))
+        if numero_manos > 0:
+            break
+
+        print("la cantidad de manos a aplicar debe ser mayor a 0, vuelva intentarlo ")
+
+    except ValueError:
+        print("debes introducir un numero valido") 
+
+while True:
+    try:
+        rendimiento_pintura = float(input("Ingrese el rendimiento de la pintura (m²/L por mano): "))
+        if rendimiento_pintura > 0:
+            break
+
+        print("el rendimiento de la pintura (m²/L por mano) debe ser mayor a 0, vuelva a intentarlo: ")
+
+    except ValueError:
+        print("debes introducir un numero valido") 
+
+while True:
+    try:            
+        precio_litro = float(input("ingrese el precio por litro de la pintura: "))
+        if precio_litro >= 0:
+            break
+
+        print("el precio por litro de la pintura no puede ser negativo, vuelva a intentarlo: ")
+     
+    except ValueError:
+        print("debes introducir un numero Valido")
+
+while True:
+    try:   
+        porcentaje_desperdicio = float(input("ingrese el porcentaje de desperdicio: "))
+        if porcentaje_desperdicio > 0:
+            break
+
+        print("el porcentaje de desperdicio debe ser mayor a 0, vuelva a intentarlo:")
+
+    except ValueError:
+        print("debes introducir un numero valido")
+
+while True:
+    try:
+        horas_trabajo = float(input("Ingrese horas necesarias para ajecutar el trabajo: "))
+        if horas_trabajo > 0:
+            break
+
+        print("las horas necesarias para ejecutar el trabajo debe ser mayor a 0; vuelva a intentarlo:")
+
+    except ValueError:
+        print("debes introducir un numero valido")
+
+while True:
+    try:         
+        coste_horas = float(input("ingrese coste de cada hora de trabajo: "))
+        if coste_horas >= 0:
+            break
+
+        print("el coste de cada hora de trabajo no puede ser negativo, vuelva a intentarlo: ")
+
+    except ValueError:
+        print("debes introducir un numero valido")    
+
+while True:
+    try:
+        porcentaje_iva = float(input("ingrese porcentaja de IVA aplicable: "))
+        if porcentaje_iva >= 0:
+            break
+
+        print("el porcentaje de IVA aplicable no puede ser negativo, vuelva a intentarlo")
+
+    except ValueError:
+        print("debes introducir un numero valido")
+
 superficie_total = ancho_de_pared * alto_de_pared
 importe_presupuesto = precio_m2 * superficie_total
 superficie_acumulada = superficie_total * numero_manos
